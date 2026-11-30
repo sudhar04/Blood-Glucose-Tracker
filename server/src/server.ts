@@ -1,11 +1,12 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+
 import healthRoutes from "./routes/healthRoutes.js";
 import glucoseRoutes from "./routes/glucoseRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import pool from "./config/db.js";
 
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -15,6 +16,7 @@ app.use(cors());
 app.use(express.json());
 
 // API routes
+app.use("/api/auth", authRoutes);
 app.use("/api/health", healthRoutes);
 app.use("/api/glucose", glucoseRoutes);
 

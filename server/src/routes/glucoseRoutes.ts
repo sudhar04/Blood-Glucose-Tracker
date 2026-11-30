@@ -7,7 +7,12 @@ import {
   removeReading,
 } from "../controllers/glucoseController.js";
 
+import { protect } from "../middleware/authMiddleware.js";
+
 const router = Router();
+
+// Protect all glucose routes
+router.use(protect);
 
 // GET all glucose readings
 router.get("/", getAllReadings);
