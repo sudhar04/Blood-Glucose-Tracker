@@ -6,7 +6,7 @@ import healthRoutes from "./routes/healthRoutes.js";
 import glucoseRoutes from "./routes/glucoseRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import pool from "./config/db.js";
-
+import reportsRoutes from "./routes/reportsRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,6 +19,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/health", healthRoutes);
 app.use("/api/glucose", glucoseRoutes);
+app.use("/api/reports", reportsRoutes);
 
 // Database test endpoint
 app.get("/api/db-test", async (_req, res) => {
