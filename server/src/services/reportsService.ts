@@ -113,3 +113,83 @@ export const getMonthToDateGlucoseReport = async (
     readings,
   };
 };
+
+
+export const getPreviousMonthGlucoseReport = async (
+  userId: number,
+  reportDate: string
+) => {
+  const result = await pool.query(
+    `SELECT id, user_id, glucose_value, reading_slot,
+            reading_date::text AS reading_date, notes, created_at
+     FROM glucose_readings
+     WHERE user_id = $1
+       AND reading_date >= (
+         DATE_TRUNC('month', $2::date) - INTERVAL '1 month'
+       )::date
+       AND reading_date < DATE_TRUNC('month', $2::date)::date
+     ORDER BY reading_date DESC,
+       CASE reading_slot
+         WHEN 'morning' THEN 1
+         WHEN 'after_breakfast' THEN 2
+         WHEN 'after_lunch' THEN 3
+         WHEN 'after_dinner' THEN 4
+       END`,
+    [userId, reportDate]
+  );
+
+  const readings = result.rows;
+
+  const previousMonthDate = new Date(
+    `${reportDate.slice(0, 7)}-01T00:00:00`
+  );
+
+  previousMonthDate.setMonth(previousMonthDate.getMonth() - 1);
+
+  const startDate = `${previousMonthDate.getFullYear()}-${String(
+    previousMonthDate.getMonth() + 1
+  ).padStart(2, "0")}-01`;
+
+  const endDate = new Date(
+    previousMonthDate.getFullYear(),
+    previousMonthDate.getMonth() + 1,
+    0
+  );
+
+  const endDateString = `${endDate.getFullYear()}-${String(
+    endDate.getMonth() + 1
+  ).padStart(2, "0")}-${String(endDate.getDate()).padStart(2, "0")}`;
+
+  if (readings.length === 0) {
+    return {
+      startDate,
+      endDate: endDateString,
+      totalReadings: 0,
+      averageGlucose: null,
+      highestGlucose: null,
+      lowestGlucose: null,
+      readings: [],
+    };
+  }
+
+  const glucoseValues = readings.map(
+    (reading) => reading.glucose_value
+  );
+
+  const total = glucoseValues.reduce(
+    (sum, value) => sum + value,
+    0
+  );
+
+  return {
+    startDate,
+    endDate: endDateString,
+    totalReadings: readings.length,
+    averageGlucose: Number(
+      (total / readings.length).toFixed(1)
+    ),
+    highestGlucose: Math.max(...glucoseValues),
+    lowestGlucose: Math.min(...glucoseValues),
+    readings,
+  };
+};
