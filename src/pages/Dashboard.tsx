@@ -15,6 +15,12 @@ import {
   MoreHorizontal,
   Trash2,
   Pencil,
+  Upload, 
+  Download,
+  BarChart3,
+  ChevronDown,
+  ChevronRight,
+  LogOut,
 } from "lucide-react";
 
 import {
@@ -28,12 +34,13 @@ import {
 } from "recharts";
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 import AddReadingModal, {
   type NewReading,
   type ReadingSlot,
 } from "../components/AddReadingModal";
-
+import { useAuth } from "../context/AuthContext";
 import {
   getReadings,
   createReading,
@@ -83,10 +90,15 @@ const navigation = [
   { name: "Dashboard", icon: LayoutDashboard, active: true },
   { name: "Readings", icon: ClipboardList, active: false },
   { name: "Reports", icon: ChartNoAxesCombined, active: false },
+  { name: "Previous Month Report", icon: BarChart3 },
   { name: "Settings", icon: Settings, active: false },
 ];
 
 function Dashboard() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [reportsOpen, setReportsOpen] = useState(false);
   const currentDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
@@ -221,6 +233,133 @@ async function handleAddReading(reading: NewReading) {
 }
 
 
+async function handleImportCSV(event: React.ChangeEvent<HTMLInputElement>) {
+  const file = event.target.files?.[0];
+
+  if (!file) return;
+
+  if (!file.name.toLowerCase().endsWith(".csv")) {
+    alert("Please upload a CSV file.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = async () => {
+    try {
+      const text = String(reader.result);
+      const lines = text.trim().split(/\r?\n/);
+
+      if (lines.length < 2) {
+        alert("CSV file contains no readings.");
+        return;
+      }
+
+      const headers = lines[0]
+        .split(",")
+        .map((header) => header.trim().toLowerCase());
+
+      const dateIndex = headers.findIndex((h) => h.includes("date"));
+      const slotIndex = headers.findIndex(
+        (h) => h.includes("slot")
+      );
+      const valueIndex = headers.findIndex(
+        (h) => h.includes("glucose")
+      );
+      const notesIndex = headers.findIndex(
+        (h) => h.includes("notes")
+      );
+
+      if (dateIndex === -1 || slotIndex === -1 || valueIndex === -1) {
+        alert("CSV must contain Date, Time Slot and Glucose Value columns.");
+        return;
+      }
+
+      let imported = 0;
+      let failed = 0;
+
+      for (let i = 1; i < lines.length; i++) {
+        const columns = lines[i].split(",").map((item) => item.trim());
+
+        if (!columns.length || lines[i].trim() === "") continue;
+
+        const date = columns[dateIndex];
+        const slot = columns[slotIndex] as ReadingSlot;
+        const value = Number(columns[valueIndex]);
+        const notes =
+          notesIndex !== -1 ? columns[notesIndex] ?? "" : "";
+
+        const validSlots: ReadingSlot[] = [
+          "morning",
+          "after_breakfast",
+          "after_lunch",
+          "after_dinner",
+        ];
+
+        if (
+          !date ||
+          !validSlots.includes(slot) ||
+          !Number.isInteger(value) ||
+          value < 40 ||
+          value > 600
+        ) {
+          failed++;
+          continue;
+        }
+
+        try {
+          await createReading({
+            glucose_value: value,
+            reading_date: date,
+            reading_slot: slot,
+            notes,
+          });
+
+          imported++;
+        } catch {
+          failed++;
+        }
+      }
+
+      const response = await getReadings();
+
+        setReadings(
+          response.map((item) => ({
+            id: item.id,
+            value: item.glucose_value,
+            slot: item.reading_slot,
+            time: item.created_at
+              ? new Date(item.created_at).toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : "",
+            date: normalizeReadingDate(item.reading_date),
+          }))
+        );
+
+      alert(
+        `Import completed!\nSuccessful: ${imported}\nFailed: ${failed}`
+      );
+    } catch (error) {
+      console.error("CSV import error:", error);
+      alert("Unable to process the CSV file.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  reader.onerror = () => {
+    alert("Failed to read CSV file.");
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
+
+
 async function handleDeleteReading(id: number) {
   const confirmed = window.confirm(
     "Are you sure you want to delete this glucose reading?"
@@ -279,9 +418,20 @@ const latestReading =
   return (
     <div className="min-h-screen bg-[#F7F9FC] text-slate-800">
       <div className="flex min-h-screen">
+        {mobileSidebarOpen && (
+          <button
+            onClick={() => setMobileSidebarOpen(false)}
+            className="fixed inset-0 z-30 bg-black/40 lg:hidden"
+            aria-label="Close sidebar"
+          />
+        )}
 
         {/* Sidebar */}
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-5 py-7 lg:flex">
+        <aside
+          className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white px-5 py-7 transition-transform duration-300 lg:static lg:z-auto lg:flex lg:translate-x-0 ${
+            mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
 
           <div className="mb-10 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500 text-white">
@@ -303,24 +453,103 @@ const latestReading =
           </p>
 
           <nav className="space-y-2">
-            {navigation.map((item) => {
-              const Icon = item.icon;
+            {navigation
+              .filter((item) => item.name !== "Previous Month Report")
+              .map((item) => {
+                const Icon = item.icon;
 
-              return (
-                <button
-                  key={item.name}
-                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
-                    item.active
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
-                >
-                  <Icon size={19} />
-                  {item.name}
-                </button>
-              );
-            })}
+                if (item.name === "Reports") {
+                  return (
+                    <div key={item.name}>
+                      <button
+                        onClick={() => setReportsOpen((prev) => !prev)}
+                        className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-900"
+                      >
+                        <div className="flex items-center gap-3">
+                          <Icon size={19} />
+                          {item.name}
+                        </div>
+
+                        {reportsOpen ? (
+                          <ChevronDown size={18} />
+                        ) : (
+                          <ChevronRight size={18} />
+                        )}
+                      </button>
+
+                      {reportsOpen && (
+                        <div className="ml-5 mt-2 space-y-1 border-l-2 border-slate-100 pl-3">
+                          <button
+                            onClick={() => {
+                              navigate("/reports/daily");
+                              setMobileSidebarOpen(false);
+                            }}
+                            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                          >
+                            <CalendarDays size={17} />
+                            Daily Report
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              navigate("/reports/monthly");
+                              setMobileSidebarOpen(false);
+                            }}
+                            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                          >
+                            <BarChart3 size={17} />
+                            Month-to-date Report
+                          </button>
+
+                          <button
+                            onClick={() => {
+                              navigate("/reports/previous-month");
+                              setMobileSidebarOpen(false);
+                            }}
+                            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-500 transition hover:bg-slate-50 hover:text-emerald-600"
+                          >
+                            <CalendarDays size={17} />
+                            Previous Month Report
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <button
+                    key={item.name}
+                    onClick={() => {
+                      if (item.name === "Dashboard") {
+                        navigate("/");
+                      } else if (item.name === "Readings") {
+                        navigate("/readings");
+                      }
+                    }}
+                    className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                      item.name === "Dashboard"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                    }`}
+                  >
+                    <Icon size={19} />
+                    {item.name}
+                  </button>
+                );
+              })}
           </nav>
+          
+          <button
+            onClick={() => {
+              logout();
+              navigate("/login");
+            }}
+            className="mt-4 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-500 transition hover:bg-red-50 hover:text-red-700"
+          >
+            <LogOut size={19} />
+            Logout
+          </button>
 
           <div className="mt-auto rounded-2xl bg-emerald-50 p-4">
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
@@ -344,7 +573,10 @@ const latestReading =
           <header className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
 
             <div className="flex items-center gap-3">
-              <button className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 lg:hidden">
+              <button
+                onClick={() => setMobileSidebarOpen(true)}
+                className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 lg:hidden"
+              >
                 <Menu size={22} />
               </button>
 
@@ -382,7 +614,7 @@ const latestReading =
           </header>
 
           {/* Dashboard body */}
-          <div className="space-y-7 p-5 sm:p-8">
+          <div className="space-y-6 p-4 sm:space-y-7 sm:p-8">
 
             {/* Welcome */}
             <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -575,7 +807,7 @@ const latestReading =
 
             {/* Readings */}
             <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between gap-3 p-5 sm:p-6">
+              <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>
                   <h3 className="text-lg font-semibold text-slate-900">
                     Today's readings
@@ -586,13 +818,33 @@ const latestReading =
                   </p>
                 </div>
 
+                
+              <div className="flex flex-wrap items-center gap-2">
+
+                {/* Import CSV */}
+                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
+                  <Upload size={17} />
+                  <span>Import CSV</span>
+
+                  <input
+                    type="file"
+                    accept=".csv,text/csv"
+                    className="hidden"
+                    onChange={handleImportCSV}
+                  />
+                </label>
+
+                {/* Add Reading */}
                 <button
                   onClick={() => setShowAddReading(true)}
                   className="flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700"
                 >
                   <Plus size={17} />
-                  <span className="hidden sm:inline">Add reading</span>
+                  <span>Add reading</span>
                 </button>
+
+              </div>
+
               </div>
 
               <div className="overflow-x-auto">

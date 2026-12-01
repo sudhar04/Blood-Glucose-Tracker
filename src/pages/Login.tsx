@@ -40,16 +40,16 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-3 py-6 sm:px-4 sm:py-10">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:p-8">
 
         {/* Logo */}
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100">
+        <div className="mb-6 text-center sm:mb-8">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 sm:h-14 sm:w-14">
             <Activity className="h-7 w-7 text-emerald-600" />
           </div>
 
-          <h1 className="text-3xl font-bold text-slate-800">
+          <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">
             Sweety
           </h1>
 
@@ -60,7 +60,7 @@ const Login = () => {
 
         {/* Heading */}
         <div className="mb-6">
-          <h2 className="text-xl font-semibold text-slate-800">
+          <h2 className="text-lg font-semibold text-slate-800 sm:text-xl">
             Welcome back
           </h2>
 
@@ -124,7 +124,7 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 sm:right-4"
               >
                 {showPassword ? (
                   <EyeOff size={20} />
