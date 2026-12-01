@@ -3,9 +3,17 @@ import pool from "../config/db.js";
 // Get all glucose readings for a specific user
 export const getAllGlucoseReadings = async (userId: number) => {
   const result = await pool.query(
-    `SELECT * FROM glucose_readings
+    `SELECT
+        id,
+        user_id,
+        glucose_level AS glucose_value,
+        reading_type AS reading_slot,
+        recorded_at::date AS reading_date,
+        notes,
+        created_at
+     FROM glucose_readings
      WHERE user_id = $1
-     ORDER BY reading_date DESC, created_at DESC`,
+     ORDER BY recorded_at DESC, created_at DESC`,
     [userId]
   );
 
@@ -18,7 +26,15 @@ export const getGlucoseReadingById = async (
   userId: number
 ) => {
   const result = await pool.query(
-    `SELECT * FROM glucose_readings
+    `SELECT
+        id,
+        user_id,
+        glucose_level AS glucose_value,
+        reading_type AS reading_slot,
+        recorded_at::date AS reading_date,
+        notes,
+        created_at
+     FROM glucose_readings
      WHERE id = $1 AND user_id = $2`,
     [id, userId]
   );
@@ -36,9 +52,16 @@ export const createGlucoseReading = async (
 ) => {
   const result = await pool.query(
     `INSERT INTO glucose_readings
-      (user_id, glucose_value, reading_slot, reading_date, notes)
+      (user_id, glucose_level, reading_type, recorded_at, notes)
      VALUES ($1, $2, $3, $4, $5)
-     RETURNING *`,
+     RETURNING
+        id,
+        user_id,
+        glucose_level AS glucose_value,
+        reading_type AS reading_slot,
+        recorded_at::date AS reading_date,
+        notes,
+        created_at`,
     [userId, glucoseValue, readingSlot, readingDate, notes ?? null]
   );
 
@@ -56,12 +79,19 @@ export const updateGlucoseReading = async (
 ) => {
   const result = await pool.query(
     `UPDATE glucose_readings
-     SET glucose_value = $1,
-         reading_slot = $2,
-         reading_date = $3,
+     SET glucose_level = $1,
+         reading_type = $2,
+         recorded_at = $3,
          notes = $4
      WHERE id = $5 AND user_id = $6
-     RETURNING *`,
+     RETURNING
+        id,
+        user_id,
+        glucose_level AS glucose_value,
+        reading_type AS reading_slot,
+        recorded_at::date AS reading_date,
+        notes,
+        created_at`,
     [
       glucoseValue,
       readingSlot,
@@ -83,7 +113,14 @@ export const deleteGlucoseReading = async (
   const result = await pool.query(
     `DELETE FROM glucose_readings
      WHERE id = $1 AND user_id = $2
-     RETURNING *`,
+     RETURNING
+        id,
+        user_id,
+        glucose_level AS glucose_value,
+        reading_type AS reading_slot,
+        recorded_at::date AS reading_date,
+        notes,
+        created_at`,
     [id, userId]
   );
 
