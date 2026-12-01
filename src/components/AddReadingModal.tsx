@@ -2,10 +2,10 @@ import { useState, type FormEvent } from "react";
 import { X, Activity } from "lucide-react";
 
 export type ReadingSlot =
-  | "Morning (Fasting)"
-  | "After breakfast"
-  | "After lunch"
-  | "After dinner";
+  | "morning"
+  | "after_breakfast"
+  | "after_lunch"
+  | "after_dinner";
 
 export interface NewReading {
   value: number;
@@ -16,13 +16,14 @@ export interface NewReading {
 interface AddReadingModalProps {
   onClose: () => void;
   onSubmit: (reading: NewReading) => void;
+  initialReading?: NewReading;
 }
 
 const slots: ReadingSlot[] = [
-  "Morning (Fasting)",
-  "After breakfast",
-  "After lunch",
-  "After dinner",
+  "morning",
+  "after_breakfast",
+  "after_lunch",
+  "after_dinner",
 ];
 
 function getTodayDate(): string {
@@ -34,10 +35,25 @@ function getTodayDate(): string {
   return `${year}-${month}-${day}`;
 }
 
-function AddReadingModal({ onClose, onSubmit }: AddReadingModalProps) {
-  const [value, setValue] = useState("");
-  const [date, setDate] = useState(getTodayDate());
-  const [slot, setSlot] = useState<ReadingSlot>("Morning (Fasting)");
+function AddReadingModal({
+  onClose,
+  onSubmit,
+  initialReading,
+}: AddReadingModalProps) {
+  const isEditing = !!initialReading;
+
+  const [value, setValue] = useState(
+    initialReading ? String(initialReading.value) : ""
+  );
+
+  const [date, setDate] = useState(
+    initialReading?.date ?? getTodayDate()
+  );
+
+  const [slot, setSlot] = useState<ReadingSlot>(
+    initialReading?.slot ?? "morning"
+  );
+
   const [error, setError] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -81,7 +97,6 @@ function AddReadingModal({ onClose, onSubmit }: AddReadingModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-7">
-
         {/* Header */}
         <div className="mb-6 flex items-start justify-between">
           <div>
@@ -90,11 +105,13 @@ function AddReadingModal({ onClose, onSubmit }: AddReadingModalProps) {
             </div>
 
             <h2 className="text-xl font-bold text-slate-900">
-              Add glucose reading
+              {isEditing ? "Edit glucose reading" : "Add glucose reading"}
             </h2>
 
             <p className="mt-1 text-sm text-slate-500">
-              Record your blood glucose level.
+              {isEditing
+                ? "Update your glucose reading."
+                : "Record your blood glucose level."}
             </p>
           </div>
 
@@ -110,7 +127,6 @@ function AddReadingModal({ onClose, onSubmit }: AddReadingModalProps) {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
-
           {/* Glucose value */}
           <div>
             <label
@@ -175,7 +191,7 @@ function AddReadingModal({ onClose, onSubmit }: AddReadingModalProps) {
             >
               {slots.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {item.replace(/_/g, " ")}
                 </option>
               ))}
             </select>
@@ -202,7 +218,7 @@ function AddReadingModal({ onClose, onSubmit }: AddReadingModalProps) {
               type="submit"
               className="flex-1 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
             >
-              Save reading
+              {isEditing ? "Save changes" : "Save reading"}
             </button>
           </div>
         </form>

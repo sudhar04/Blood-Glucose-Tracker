@@ -24,7 +24,7 @@ router.get("/:id", getReadingById);
 router.post("/", addReading);
 
 // PUT update glucose reading
-router.put("/:id", updateReading);
+router.patch("/:id", updateReading);
 
 // DELETE glucose reading
 router.delete("/:id", removeReading);
