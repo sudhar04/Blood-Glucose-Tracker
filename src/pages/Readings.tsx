@@ -95,12 +95,14 @@ function Readings() {
       });
   }, [readings, searchDate, selectedSlot]);
 
-  const average = filteredReadings.length
+  const validGlucoseValues = filteredReadings
+  .map((reading) => Number(reading.glucose_value))
+  .filter((value) => Number.isFinite(value));
+
+  const average = validGlucoseValues.length
     ? (
-        filteredReadings.reduce(
-          (total, reading) => total + reading.glucose_value,
-          0
-        ) / filteredReadings.length
+        validGlucoseValues.reduce((total, value) => total + value, 0) /
+        validGlucoseValues.length
       ).toFixed(1)
     : "—";
 
