@@ -28,37 +28,6 @@
 ---
 
 
-## 📸 Application Screenshots
-
-Explore the Sweety Blood Glucose Tracker interface across its main features.
-
-### 1. Login Page
-![Login Page](docs/screenshots/login.png)
-
-### 2. Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
-
-### 3. Reading Management
-![Reading Management](docs/screenshots/readings.png)
-
-### 4. Daily Glucose Report
-![Daily Report](docs/screenshots/daily-report.png)
-
-### 5. Month-to-Date Report
-![Monthly Report](docs/screenshots/monthly-report.png)
-
-### 6. Previous-Month Report
-![Previous Month Report](docs/screenshots/previous-month-report.png)
-
-### 7. Add Reading Form
-![Add Reading](docs/screenshots/add-reading.png)
-
-### 8. Mobile Responsive View
-![Mobile Responsive Dashboard](docs/screenshots/mobile-dashboard.png)
-
----
-
-
 ## 📖 About the Project
 
 **Sweety** is a full-stack blood glucose tracking application designed to help users record, manage and monitor their daily blood glucose readings.
@@ -374,31 +343,25 @@ The following application features should be tested:
 
 ## 📸 Application Screenshots
 
-Add your actual application screenshots to `docs/screenshots/` and use the corresponding filenames below.
+Explore the Sweety Blood Glucose Tracker interface across its main features.
 
 ### 1. Dashboard
-
-
+![Dashboard](docs/screenshots/dashboard.png)
 
 ### 2. Login Page
-
-
+![Login Page](docs/screenshots/login.png)
 
 ### 3. Reading Management
+![Reading Management](docs/screenshots/readings.png)
 
-
-
-### 4. Daily Report
-
-
+### 4. Daily Glucose Report
+![Daily Report](docs/screenshots/daily-report.png)
 
 ### 5. Monthly Report
-
-
+![Monthly Report](docs/screenshots/monthly-report.png)
 
 ### 6. Mobile Responsive View
-
-
+![Mobile Dashboard](docs/screenshots/mobile-dashboard.png)
 
 ---
 
