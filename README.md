@@ -1,17 +1,17 @@
 # 🩸 Sweety — Blood Glucose Tracker
 
-\<p align="center">   \<strong>A full-stack blood glucose tracking application built with React, TypeScript, Node.js, Express and PostgreSQL.\</strong> \</p>
+<p align="center">   <strong>A full-stack blood glucose tracking application built with React, TypeScript, Node.js, Express and PostgreSQL.</strong> </p>
 
-\<p align="center">   \<a href="[https://blood-glucose-tracker1.vercel.app/](https://blood-glucose-tracker1.vercel.app/)">     \<strong>🌐 Live Application\</strong>   \</a>   \&nbsp; | \&nbsp;   \<a href="[https://github.com/sudhar04/Blood-Glucose-Tracker](https://github.com/sudhar04/Blood-Glucose-Tracker)">     \<strong>💻 GitHub Repository\</strong>   \</a> \</p>
+<p align="center">   <a href="[https://blood-glucose-tracker1.vercel.app/](https://blood-glucose-tracker1.vercel.app/)">     <strong>🌐 Live Application\</strong>   </a>   &nbsp; | \&nbsp;   <a href="[https://github.com/sudhar04/Blood-Glucose-Tracker](https://github.com/sudhar04/Blood-Glucose-Tracker)">     <strong>💻 GitHub Repository\</strong>   </a> </p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
-&#x20; \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=for-the-badge\&logo=express\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" />
-\</p>
+<p align="center">
+&#x20; <img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
+&#x20; <img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=for-the-badge\&logo=express\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" />
+</p>
 
 ---
 
