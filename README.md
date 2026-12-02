@@ -361,7 +361,7 @@ Explore the Sweety Blood Glucose Tracker interface across its main features.
 ![Monthly Report](docs/screenshots/monthly-report.png)
 
 ### 6. Mobile Responsive View
-![Mobile Dashboard](docs/screenshots/mobile-dashboard.png)
+<img src="docs/screenshots/mobile-dashboard.png" alt="Mobile Responsive Dashboard" width="300" />
 
 ---
 
