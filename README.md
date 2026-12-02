@@ -1,34 +1,40 @@
-
 # 🩸 Sweety — Blood Glucose Tracker
 
-<p align="center">
-  <strong>A responsive blood glucose tracking application built with React, TypeScript, Node.js, Express and PostgreSQL.</strong>
-</p>
+\<p align="center">   \<strong>A full-stack blood glucose tracking application built with React, TypeScript, Node.js, Express and PostgreSQL.\</strong> \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-</p>
+\<p align="center">   \<a href="[https://blood-glucose-tracker1.vercel.app/](https://blood-glucose-tracker1.vercel.app/)">     \<strong>🌐 Live Application\</strong>   \</a>   \&nbsp; | \&nbsp;   \<a href="[https://github.com/sudhar04/Blood-Glucose-Tracker](https://github.com/sudhar04/Blood-Glucose-Tracker)">     \<strong>💻 GitHub Repository\</strong>   \</a> \</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
+&#x20; \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=for-the-badge\&logo=express\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" />
+\</p>
 
 ---
 
 ## 📖 About the Project
 
-**Sweety** is a blood glucose tracking application designed to help users record, manage and monitor their daily blood glucose readings.
+**Sweety** is a full-stack blood glucose tracking application designed to help users record, manage and monitor their daily blood glucose readings.
 
-Users can record glucose readings across four daily time slots, view their reading history, and monitor glucose statistics through daily and monthly reports.
+Users can record up to four glucose readings per day, manage their reading history, and view daily and monthly statistics through reports and charts.
 
-The application provides a responsive interface and a secure backend with user authentication and individual data access.
+The application includes secure authentication, user-specific data access, CSV import/export and a responsive interface for desktop, tablet and mobile devices.
 
----
+## 🌐 Live Application
+
+**Live URL:** [https://blood-glucose-tracker1.vercel.app/](https://blood-glucose-tracker1.vercel.app/)
+
+**Frontend:** Vercel
+**Backend:** Render
+**Database:** PostgreSQL hosted on Neon
 
 ## ✨ Features
 
 ### 🔐 Authentication
+
 - User registration with name, email and password.
 - Secure password hashing using bcrypt.
 - JWT-based authentication.
@@ -36,11 +42,12 @@ The application provides a responsive interface and a secure backend with user a
 - User-specific glucose records.
 
 ### 🩸 Blood Glucose Management
+
 - Add glucose readings.
 - View reading history.
 - Edit existing readings.
 - Delete readings.
-- Record readings in mg/dl.
+- Record readings in mg/dL.
 
 ### 🕒 Daily Reading Slots
 
@@ -54,56 +61,85 @@ Users can record up to four readings per day:
 ### ✅ Validation
 
 - Glucose value is required.
-- Glucose value must be a whole number between 40 and 600 mg/dl.
+- Glucose value must be a whole number between 40 and 600 mg/dL.
 - Only one reading per time slot per day.
 - Maximum four readings per day.
 - Future dates are not allowed.
 
 ### 📊 Reports
 
-#### Daily Report
+**Daily Report**
+
 - Highest reading.
 - Lowest reading.
-- Average reading.
+- Average reading, rounded to one decimal place.
 - Number of readings.
 - Individual readings and time slots.
 
-#### Month-to-Date Report
-- Report from the first day of the selected month through the selected date.
+**Month-to-Date Report**
+
+- Readings from the first day of the selected month through the selected date.
 - Highest, lowest and average readings.
 - Total readings.
 
-#### Previous-Month Report
-- Report covering the entire previous calendar month.
+**Previous-Month Report**
+
+- Readings for the entire previous calendar month.
 - Highest, lowest and average readings.
 - Total readings.
+
+### 📈 Dashboard and Charts
+
+- Glucose overview.
+- Daily reading statistics.
+- Latest reading information.
+- Glucose trend visualization.
+- Interactive charts using Recharts.
+
+### 📁 CSV Import and Export
+
+- Import glucose readings using CSV files.
+- Export reading records as CSV.
+- Manage reading data using CSV functionality.
 
 ### 📱 Responsive Design
+
 - Desktop dashboard.
-- Tablet-friendly layout.
+- Tablet-friendly layouts.
 - Mobile-responsive interface.
+- Responsive navigation, forms, tables and reports.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 ### Frontend
+
 - React
 - TypeScript
 - Vite
-- Tailwind CSS
+- Tailwind CSS v4
 - Axios
 - React Router DOM
 - Recharts
 - Lucide React
 
 ### Backend
+
 - Node.js
 - Express.js
+- TypeScript
 - PostgreSQL
 - JWT
 - bcrypt
 - dotenv
+
+### Deployment
+
+- Vercel — Frontend hosting
+- Render — Backend hosting
+- Neon — PostgreSQL database hosting
+- GitHub — Source code management
 
 ---
 
@@ -111,21 +147,29 @@ Users can record up to four readings per day:
 
 ```text
 BGT/
-├── client/
-│   ├── public/
-│   └── src/
-│       ├── assets/
-│       ├── components/
-│       ├── context/
-│       ├── hooks/
-│       ├── layouts/
-│       ├── pages/
-│       ├── services/
-│       ├── utils/
-│       ├── App.tsx
-│       ├── App.css
-│       ├── index.css
-│       └── main.tsx
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   └── AddReadingModal.tsx
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   ├── pages/
+│   │   ├── Login.tsx
+│   │   ├── Dashboard.tsx
+│   │   ├── Readings.tsx
+│   │   ├── DailyReport.tsx
+│   │   ├── MonthlyReport.tsx
+│   │   └── PreviousMonthReport.tsx
+│   ├── services/
+│   │   ├── api.ts
+│   │   ├── authService.ts
+│   │   ├── glucoseService.ts
+│   │   └── reportService.ts
+│   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.tsx
 │
 ├── server/
 │   ├── src/
@@ -134,56 +178,96 @@ BGT/
 │   │   ├── middleware/
 │   │   ├── routes/
 │   │   ├── services/
-│   │   ├── utils/
+│   │   ├── types/
 │   │   ├── app.ts
 │   │   └── server.ts
 │   ├── database/
 │   └── package.json
 │
+├── docs/
+│   └── screenshots/
+│
 ├── .gitignore
-├── README.md
-└── .env.example
+├── .env.example
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
 ---
 
 ## ⚙️ Installation and Setup
 
+### Prerequisites
+
+Install the following:
+
+- Node.js and npm
+- PostgreSQL
+- Git
+
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/sweety-glucose-tracker.git
+git clone https://github.com/sudhar04/Blood-Glucose-Tracker.git
 ```
 
 ### 2. Navigate to the Project
 
 ```bash
-cd BGT
+cd Blood-Glucose-Tracker
 ```
 
----
+### 3. Install Frontend Dependencies
 
-## 💻 Frontend Setup
-
-### Navigate to the client folder
-
-```bash
-cd client
-```
-
-### Install dependencies
+The React application is located in the project root.
 
 ```bash
 npm install
 ```
 
-### Start the development server
+### 4. Configure Backend Dependencies
+
+```bash
+cd server
+npm install
+```
+
+### 5. Configure Environment Variables
+
+Create a `.env` file inside the `server/` directory.
+
+```env
+PORT=5000
+DATABASE_URL=your_postgresql_connection_string
+JWT_SECRET=your_secure_jwt_secret
+```
+
+Use your own database connection string and a strong JWT secret. Never commit your actual `.env` file.
+
+### 6. Start the Backend
+
+From the `server/` directory:
 
 ```bash
 npm run dev
 ```
 
-Frontend will run at:
+Backend development URL:
+
+```text
+http://localhost:5000
+```
+
+### 7. Start the Frontend
+
+Open another terminal in the project root:
+
+```bash
+npm run dev
+```
+
+Frontend development URL:
 
 ```text
 http://localhost:5173
@@ -191,140 +275,156 @@ http://localhost:5173
 
 ---
 
-## 🖥️ Backend Setup
-
-### Navigate to the server folder
-
-```bash
-cd server
-```
-
-### Install dependencies
-
-```bash
-npm install
-```
-
-### Configure environment variables
-
-Create a `.env` file in the server directory.
-
-```env
-PORT=5000
-DATABASE_URL=postgresql://postgres:your_password@localhost:5432/sweety_db
-JWT_SECRET=your_secret_key
-```
-
-### Start the backend server
-
-```bash
-npm run dev
-```
-
-Backend will run at:
-
-```text
-http://localhost:5000
-```
-
----
-
 ## 🗄️ Database Setup
 
-1. Install PostgreSQL.
-2. Create a database named `sweety_db`.
-3. Configure your database connection in the server `.env` file.
-4. Run the database initialization script.
+Sweety uses PostgreSQL for storing user accounts and glucose readings.
+
+1. Install PostgreSQL or create a hosted PostgreSQL database.
+2. Create a database named `sweety_db` if using a local database.
+3. Configure `DATABASE_URL` in `server/.env`.
+4. Run the database initialization SQL script provided in the `server/database/` directory.
+
+Example:
 
 ```sql
 CREATE DATABASE sweety_db;
 ```
 
-The application database tables will be initialized using the project's database setup scripts.
+The database contains user and glucose-reading information, including user ownership, glucose values, reading slots, dates and timestamps.
 
 ---
 
 ## 🔑 Environment Variables
 
-| Variable | Description |
-|---|---|
-| `PORT` | Backend server port |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET` | Secret key used for JWT authentication |
+| Variable       | Description                            |
+| -------------- | -------------------------------------- |
+| `PORT`         | Backend server port                    |
+| `DATABASE_URL` | PostgreSQL connection string           |
+| `JWT_SECRET`   | Secret key used for JWT authentication |
 
-Refer to `.env.example` for the required environment configuration.
+See `.env.example` for the environment variable template.
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing and Verification
 
-Testing will cover:
+The following application features should be tested:
 
-- User registration.
-- User login.
-- Authentication.
-- Adding glucose readings.
-- Editing readings.
-- Deleting readings.
-- Glucose validation.
+- User registration and login.
+- JWT authentication and protected routes.
+- User data isolation.
+- Add, view, edit and delete glucose readings.
+- Glucose value validation.
 - Duplicate time-slot prevention.
-- Maximum daily reading validation.
-- Future date validation.
+- Maximum four readings per day.
+- Future-date validation.
 - Daily report calculations.
 - Month-to-date report calculations.
 - Previous-month report calculations.
-- User data isolation.
+- CSV import and export.
+- Responsive interface across devices.
+
+*These are manual verification scenarios; automated test coverage should be documented separately if test files are added.*
 
 ---
 
-## 📸 Screenshots
+## 📸 Application Screenshots
 
-### Dashboard
+Add your actual application screenshots to `docs/screenshots/` and use the corresponding filenames below.
 
-<!-- Add your dashboard screenshot here -->
+### 1. Dashboard
 
-### Reading Management
 
-<!-- Add your reading management screenshot here -->
 
-### Reports
+### 2. Login Page
 
-<!-- Add your reports screenshot here -->
+
+
+### 3. Reading Management
+
+
+
+### 4. Daily Report
+
+
+
+### 5. Monthly Report
+
+
+
+### 6. Mobile Responsive View
+
+
+
+---
+
+## 👤 Demo Account
+
+Use the demo account created by the project's seed script.
+
+| Field    | Value                                              |
+| -------- | -------------------------------------------------- |
+| Email    | `testuser@example.com`                             |
+| Password | Confirm the password configured by the seed script |
+
+**Note:** Verify the demo account can log in on the deployed application before sharing its credentials. Do not publish your personal account password or any production secrets.
+
+---
+
+## 🌱 Seed Data
+
+The assignment requests a seed script that creates a demo user and sample glucose readings.
+
+Run the seed command after confirming the actual script filename and command in the backend project.
+
+The seed data should include:
+
+- A demo user.
+- Sample glucose readings.
+- Different reading slots.
+- Dates suitable for testing daily and monthly reports.
 
 ---
 
 ## 🚀 Future Improvements
 
-- Glucose trend charts.
 - Pagination for reading history.
 - Docker deployment.
 - Automated reminders.
 - Additional health insights.
 - Doctor and patient management.
+- Automated frontend and backend tests.
 
 ---
 
-## 📝 Notes
+## 📝 Notes and Assumptions
 
-- This project was developed as part of a Junior Full Stack Developer technical assessment.
-- The application is intended for tracking and viewing recorded glucose measurements.
-- It is not intended to replace professional medical advice, diagnosis or treatment.
-- Assumptions and limitations will be documented as the project progresses.
+- Each user can access only their own glucose readings.
+- A maximum of four readings can be recorded per day.
+- Each of the four daily time slots can have only one reading per date.
+- Glucose values must be whole numbers between 40 and 600 mg/dL.
+- Future reading dates are not permitted.
+- Reports are calculated using the selected date and the corresponding calendar-month ranges.
+- CSV import and export are provided for reading data.
+
+**Future improvements:** With additional development time, I would add automated tests, pagination, Docker support and more advanced health insights.
+
+**Medical Disclaimer:** Sweety is intended for recording and viewing glucose measurements. It is not intended to replace professional medical advice, diagnosis or treatment.
 
 ---
 
 ## 👨‍💻 Author
 
 **Sudharsanan R**
-
 Junior Full Stack Developer
 
-- GitHub: [github.com/sudhar04](https://github.com/sudhar04)
-- LinkedIn: [linkedin.com/in/sudharsanan-r-developer](https://linkedin.com/in/sudharsanan-r-developer)
+- **Email:** [sudharsananr04@gmail.com](mailto\:sudharsananr04@gmail.com)
+- **GitHub:** [https://github.com/sudhar04](https://github.com/sudhar04)
+- **LinkedIn:** [https://linkedin.com/in/sudharsanan-r-developer](https://linkedin.com/in/sudharsanan-r-developer)
+- **Portfolio:** [https://sudharsanan-portfolio.web.app/](https://sudharsanan-portfolio.web.app/)
 
 ---
 
-<p align="center">
-  Built with ❤️ using React, TypeScript, Node.js and PostgreSQL.
-</p>
-
+\<p align="center">
+&#x20; Built with ❤️ using React, TypeScript, Node.js, Express and PostgreSQL.
+\</p>
