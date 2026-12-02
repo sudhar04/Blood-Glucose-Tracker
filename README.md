@@ -1,19 +1,63 @@
+
 # 🩸 Sweety — Blood Glucose Tracker
 
-<p align="center">   <strong>A full-stack blood glucose tracking application built with React, TypeScript, Node.js, Express and PostgreSQL.</strong> </p>
-
-<p align="center">   <a href="[https://blood-glucose-tracker1.vercel.app/](https://blood-glucose-tracker1.vercel.app/)">     <strong>🌐 Live Application\</strong>   </a>   &nbsp; | \&nbsp;   <a href="[https://github.com/sudhar04/Blood-Glucose-Tracker](https://github.com/sudhar04/Blood-Glucose-Tracker)">     <strong>💻 GitHub Repository\</strong>   </a> </p>
-
 <p align="center">
-&#x20; <img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
-&#x20; <img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript\&logoColor=white)" />
-&#x20; <img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js\&logoColor=white)" />
-&#x20; <img src="[https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=for-the-badge\&logo=express\&logoColor=white)" />
-&#x20; <img src="[https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)" />
-&#x20; <img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" />
+  <strong>A full-stack blood glucose tracking application built with React, TypeScript, Node.js, Express and PostgreSQL.</strong>
 </p>
 
+<p align="center">
+  <a href="https://blood-glucose-tracker1.vercel.app/">
+    🌐 <strong>Live Application</strong>
+  </a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/sudhar04/Blood-Glucose-Tracker">
+    💻 <strong>GitHub Repository</strong>
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+</p>
+
+
 ---
+
+
+## 📸 Application Screenshots
+
+Explore the Sweety Blood Glucose Tracker interface across its main features.
+
+### 1. Login Page
+![Login Page](docs/screenshots/login.png)
+
+### 2. Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### 3. Reading Management
+![Reading Management](docs/screenshots/readings.png)
+
+### 4. Daily Glucose Report
+![Daily Report](docs/screenshots/daily-report.png)
+
+### 5. Month-to-Date Report
+![Monthly Report](docs/screenshots/monthly-report.png)
+
+### 6. Previous-Month Report
+![Previous Month Report](docs/screenshots/previous-month-report.png)
+
+### 7. Add Reading Form
+![Add Reading](docs/screenshots/add-reading.png)
+
+### 8. Mobile Responsive View
+![Mobile Responsive Dashboard](docs/screenshots/mobile-dashboard.png)
+
+---
+
 
 ## 📖 About the Project
 
@@ -360,14 +404,20 @@ Add your actual application screenshots to `docs/screenshots/` and use the corre
 
 ## 👤 Demo Account
 
-Use the demo account created by the project's seed script.
+You can use the following demo account to explore the application.
 
-| Field    | Value                                              |
-| -------- | -------------------------------------------------- |
-| Email    | `testuser@example.com`                             |
-| Password | Confirm the password configured by the seed script |
+| Field | Value |
+|---|---|
+| Email | `demo@sweety.com` |
+| Password | `Sweety@123` |
 
-**Note:** Verify the demo account can log in on the deployed application before sharing its credentials. Do not publish your personal account password or any production secrets.
+**Demo account features:**
+- Login and authentication
+- Dashboard and glucose readings
+- Daily and monthly reports
+- CSV import and export
+
+**Note:** This is a demo account. Please do not use personal or sensitive health information.
 
 ---
 
@@ -425,6 +475,6 @@ Junior Full Stack Developer
 
 ---
 
-\<p align="center">
+<p align="center">
 &#x20; Built with ❤️ using React, TypeScript, Node.js, Express and PostgreSQL.
-\</p>
+</p>
